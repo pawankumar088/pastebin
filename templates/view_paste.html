@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if paste %}Paste #{{ paste.id[:8] }}{% else %}Paste Not Found{% endif %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .content-box {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 600px;
+            overflow-y: auto;
+            color: #212529;
+            line-height: 1.6;
+        }
+        .error {
+            text-align: center;
+            color: #dc3545;
+            font-size: 18px;
+            padding: 40px;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if paste %}
+            <h1>Paste #{{ paste.id[:8] }}</h1>
+            <div class="meta">
+                Created: {{ paste.created_at.strftime('%Y-%m-%d %H:%M:%S UTC') }}
+                {% if paste.expires_at %}
+                    | Expires: {{ paste.expires_at.strftime('%Y-%m-%d %H:%M:%S UTC') }}
+                {% endif %}
+                {% if paste.max_views is not none %}
+                    | Views: {{ paste.view_count }} / {{ paste.max_views }}
+                {% else %}
+                    | Views: {{ paste.view_count }}
+                {% endif %}
+            </div>
+            <div class="content-box">{{ paste.content }}</div>
+        {% else %}
+            <div class="error">
+                <h1>404 - Paste Not Found</h1>
+                <p>The paste you're looking for doesn't exist, has expired, or has reached its view limit.</p>
+            </div>
+        {% endif %}
+        <div class="footer">
+            Pastebin-Lite
+        </div>
+    </div>
+</body>
+</html>
+
